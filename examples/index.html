@@ -9,7 +9,7 @@
     <!-- A-Frame v1.7.0 -->
     <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.6.0/dist/aframe-extras.min.js"></script>
-    <script src="https://unpkg.com/aframe-environment-component@1.5.x/dist/aframe-environment-component.min.js"></script>
+    <script src="https://unpkg.com/aframe-environment-component@1.5.0/dist/aframe-environment-component.min.js"></script>
     <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-physics-system@v4.2.3/dist/aframe-physics-system.min.js"></script>
     <script src="../dist/swv.js"></script>
   </head>
@@ -18,7 +18,7 @@
     <a-scene
       background="color: #ECECEC"
       renderer="colorManagement: true;"
-      physics="debug: true"
+      physics="debug: false"
     >
       <!-- Assets -->
       <a-assets>
@@ -48,11 +48,7 @@
         data-swv-player="animWalking: RobotArmature|Robot_Walking; animIdle: RobotArmature|Robot_Idle; playerHeight: 1; speed: 3; crouchHeight: 0.8; jumpForce: 8;"
       >
         <!-- Visible Player Model -->
-        <a-entity
-          id="player-model-entity"
-          gltf-model="#player-model"
-          modify-materials
-        >
+        <a-entity id="player-model-entity" gltf-model="#player-model">
           <a-cylinder
             body="type: static; mass: 1; shape: a-cylinder;"
             position="0 1.5 0"
@@ -73,6 +69,7 @@
           id="camera"
           position="0 1.6 3"
           fov="90"
+          look-controls="enabled: false"
           wasd-controls-enabled="false"
         ></a-camera>
       </a-entity>

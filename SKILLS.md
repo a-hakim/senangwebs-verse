@@ -1,7 +1,7 @@
 ---
 name: senangwebs-verse
 description: A-Frame component for 3rd person player controls in WebXR/3D scenes with WASD movement, jump, crouch, and animation switching.
-version: 1.0.3
+version: 1.0.4
 package: senangwebs-verse
 ---
 
