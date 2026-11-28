@@ -10,16 +10,18 @@ package: senangwebs-verse
 ## Quick Reference
 
 - **Purpose**: 3rd person player controller component for A-Frame scenes
-- **Source**: `src/js/swv.js`
-- **Distribution**: `dist/swv.js`
-- **Runtime dependencies**: A-Frame v1.5.0+ and aframe-extras
-- **Scripts**: `npm run build`, `npm run dev`
+- **Entry**: `src/js/swv.js` → `dist/swv.js` (main)
+- **Global**: `SWV` (UMD name); the library registers the A-Frame component `data-swv-player`
+- **Dependencies**: none bundled; requires A-Frame v1.5.0+ and aframe-extras at runtime
+- **Scripts**: `npm run build`, `npm run dev`, `npm test`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-verse`. Read `README.md`, `package.json`, and touched source files. Match existing patterns. After source changes, rebuild `dist/swv.js`. Verify the A-Frame scene loads and the player moves.
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing patterns. After source changes, rebuild `dist/swv.js`. **A-Frame library — verify the scene loads and the player moves after changes.**
 
-## HTML Data Attribute
+## HTML Data Attributes
+
+`data-swv-player` is an A-Frame component configured with A-Frame property syntax:
 
 ```html
 <a-entity data-swv-player="cameraRig: #rig; playerModel: #model;
@@ -28,7 +30,7 @@ Start in `C:\wamp64\www\sw-libraries\senangwebs-verse`. Read `README.md`, `packa
   playerHeight: 1.8; crouchHeight: 1.0"></a-entity>
 ```
 
-## Configuration Options
+### Options
 
 | Option | Type | Default | Description |
 |---|---|---|---|
@@ -42,6 +44,10 @@ Start in `C:\wamp64\www\sw-libraries\senangwebs-verse`. Read `README.md`, `packa
 | `gravity` | number | `-19.6` | Gravity acceleration |
 | `playerHeight` | number | `1.8` | Standing height (meters) |
 | `crouchHeight` | number | `1.0` | Crouching height (meters) |
+
+## JavaScript API
+
+There is no separate JavaScript API; configure the player through the `data-swv-player` component.
 
 ## Controls
 
@@ -63,18 +69,20 @@ Start in `C:\wamp64\www\sw-libraries\senangwebs-verse`. Read `README.md`, `packa
 
 ## Implementation Guidance
 
-- Preserve backward compatibility for all configuration option names.
-- Treat A-Frame and aframe-extras as runtime dependencies; they are not bundled.
-- Apply `animation-mixer` only when the animation clip changes. Reapplying it every tick resets work in aframe-extras.
-- Test movement responsiveness, animation transitions, and listener cleanup.
-- Verify jump ground detection and prevent unintended double jumps.
-- Test with different player model scales and animation clip names.
+- Preserve backward compatibility for all configuration option names
+- Treat A-Frame and aframe-extras as runtime dependencies; they are not bundled
+- Apply `animation-mixer` only when the animation clip changes. Reapplying it every tick resets work in aframe-extras
+- Keep the `VERSION` constant in `src/js/swv.js` in sync with `package.json`
+- Test movement responsiveness, animation transitions, and listener cleanup
+- Verify jump ground detection and prevent unintended double jumps
+- Test with different player model scales and animation clip names
 
 ## Validation
 
 ```bash
 npm run build
 npm run dev
+npm test        # node --check syntax checks on the source and webpack config, then a production build
 ```
 
-`npm test` is currently a placeholder and exits with an error.
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.
